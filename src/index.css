@@ -1,7 +1,10 @@
-@import "tailwindcss";
-/**{*/
-/* font-family: "DM Sans", sans-serif;;*/
-/*}*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*{
+  font-family: "DM Sans", sans-serif;
+}
 
 @theme {
   --color-primary: #000819; /* blue-600 */
@@ -33,7 +36,7 @@
   --color-text: #ffffff;
   --color-text-secondary: #d7d7d7;
   --color-text-third: #cccccc;
-  --color-ui-color: #6e4adc;
+  --color-ui-color: #dc4a4a;
   --color-ui-color-text: #d8ffed;
   --color-invert: #dfe5ef;
   --color-invert-text: #000819;
