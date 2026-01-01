@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from 'tailwindcss'
-// Removed invalid '@tailwindcss/vite' import — configure Tailwind via PostCSS instead
+import tailwindVite from '@tailwindcss/vite'
 import path from 'path'
 
 // https://vite.dev/config/
@@ -9,7 +8,7 @@ export default defineConfig({
   base: './',
   plugins: [
     react(),
-    tailwindcss(),
+    tailwindVite(),
   ],
   resolve: {
     alias: {
