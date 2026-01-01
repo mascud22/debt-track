@@ -137,26 +137,26 @@ const DeleteDebt = async (id) => {
     <div className={`w-full h-fit flex items-center gap-2  mb-3`}>
       <h1 className=" text-text text-[21px]  font-semibold  flex items-center gap-3 mb-1.5 mt-3 ml-5">
           Payments
-          <button className=" flex items-center size-5.5  justify-center bg-ui-color text-ui-color-text font-semibold rounded-3xl text-[15px]">
+          <button className=" flex items-center size-5.5  justify-center bg-ui-color text-ui-color-text font-semibold rounded-[25px] text-[15px]">
             {paid.length}
           </button>
         </h1>
         <button></button>
     </div>
-    <div className="flex-1 flex flex-col items-start h-170 p-5 gap-3 bg-gradient-to-br to-next-prim/10 from-paid/5  rounded-3xl  ">
+    <div className="flex-1 flex flex-col items-start h-170 p-5 gap-3 bg-gradient-to-br to-next-prim/10 from-paid/5  rounded-[25px]  ">
       <div className="w-full h-fit  mt-0 flex items-center gap-3   mb-4 ">
         <div className=" relative ">
           <Search className=" size-5 text-text absolute top-2.5 left-2.5" />
           <input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className=" py-2 px-1 bg-secondary/50 rounded-2xl pl-10 pr-10 text-text"
+            className=" py-2 px-1 bg-secondary/50 rounded-[21px] pl-10 pr-10 text-text"
             type="text"
             name=""
             id=""
             placeholder="Search"
           />
-          <XMarkIcon className=" size-5.5 text-text absolute top-2.5 right-2.5 transition-all ease-in-out cursor-pointer hover:bg-red-200 hover:text-red-400 active:scale-95 hover:rounded-3xl" />
+          <XMarkIcon className=" size-5.5 text-text absolute top-2.5 right-2.5 transition-all ease-in-out cursor-pointer hover:bg-red-200 hover:text-red-400 active:scale-95 hover:rounded-[25px]" />
         </div>
         <div className=" flex items-center gap-2">
            <button
@@ -505,11 +505,19 @@ const DeleteDebt = async (id) => {
                     </thead>
                     <tbody>
                       {debt.payment.map((payment, index) => (
-                        <tr key={index} className="text-text border-b-2 border-b-paid/7">
-                          <td className="font-semibold py-4">{payment.paidedDate}</td>
-                          <td className="font-semibold py-4">{payment.timePaid}</td>
-                          <td className="font-semibold py-4">{payment.paidedAmount}$</td>
-                          <td className="font-semibold py-4">{payment.cashMethod}</td>
+                        <tr key={index} className="text-text ">
+                          <td className="font-semibold py-1.5">
+                            <div className="p-2 rounded-l-lg bg-paid/10">{payment.paidedDate}</div>
+                          </td>
+                          <td className="font-semibold py-1.5">
+                            <div className="p-2  bg-paid/10">{payment.timePaid}</div>
+                          </td>
+                          <td className="font-semibold py-1.5">
+                            <div className="p-2  bg-paid/10">{payment.paidedAmount}$</div>
+                          </td>
+                          <td className="font-semibold py-1.5">
+                            <div className="p-2 rounded-r-lg bg-paid/10">{payment.cashMethod}</div>
+                          </td>
                         </tr>
                       ))}
                     </tbody>

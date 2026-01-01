@@ -1,4 +1,4 @@
-import { EyeSlashIcon, TrashIcon, XMarkIcon } from "@heroicons/react/16/solid";
+import { ChatBubbleBottomCenterIcon, ChatBubbleLeftEllipsisIcon, EyeSlashIcon, TrashIcon, XMarkIcon } from "@heroicons/react/16/solid";
 import {
   AlertCircle,
   AlertTriangle,
@@ -21,7 +21,7 @@ import React, { useEffect, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import axios from "axios";
 import { ChatBubbleBottomCenterTextIcon } from "@heroicons/react/20/solid";
-import { DiscordLogoIcon, EyeClosedIcon, InstagramLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
+import { ChatBubbleIcon, DiscordLogoIcon, EyeClosedIcon, InstagramLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
 
 const Due_Dates = () => {
  const {
@@ -93,30 +93,30 @@ const Due_Dates = () => {
     setExpandedId((prev) => (prev === id ? null : id));
   };
   const timeDiff = (dateLent, dueDate) => {
-  const now = new Date()
-  const end = new Date(dueDate)
-  const diff = end - now // positive if due date is in future, negative if past
+  const now = new Date();
+  const end = new Date(dueDate);
+  const diff = end - now; // positive if due date is in future, negative if past
+  
+  const seconds = Math.floor(Math.abs(diff) / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+  const weeks = Math.floor(days / 7);
+  const months = Math.floor(days / 30);
+  const years = Math.floor(months / 12);
 
-  const seconds = Math.floor(Math.abs(diff) / 1000)
-  const minutes = Math.floor(seconds / 60)
-  const hours = Math.floor(minutes / 60)
-  const days = Math.floor(hours / 24)
-  const weeks = Math.floor(days / 7)
-  const months = Math.floor(days / 30)
-  const years = Math.floor(months / 12)
+  let timeString = "";
 
-  let timeString = ''
+  if (years > 0) timeString = `${years} y${years > 1 ? "s" : ""}`;
+  else if (months > 0) timeString = `${months} mo${months > 1 ? "" : ""}`;
+  else if (weeks > 0) timeString = `${weeks} w${weeks > 1 ? "s" : ""}`;
+  else if (days > 0) timeString = `${days} d${days > 1 ? "s" : ""}`;
+  else if (hours > 0) timeString = `${hours} h${hours > 1 ? "s" : ""}`;
+  else if (minutes > 0) timeString = `${minutes} min${minutes > 1 ? "s" : ""}`;
+  else timeString = `${seconds} sec${seconds > 1 ? "s" : ""}`;
 
-  if (years > 0) timeString = `${years} y${years > 1 ? '' : ''}`
-  else if (months > 0) timeString = `${months} mon${months > 1 ? '' : ''}`
-  else if (weeks > 0) timeString = `${weeks} w${weeks > 1 ? '' : ''}`
-  else if (days > 0) timeString = `${days} d${days > 1 ? '' : ''}`
-  else if (hours > 0) timeString = `${hours} h${hours > 1 ? '' : ''}`
-  else if (minutes > 0) timeString = `${minutes} min${minutes > 1 ? 's' : ''}`
-  else timeString = `${seconds} sec${seconds > 1 ? 's' : ''}`
-
-  return diff >= 0 ? `${timeString} L` : `${timeString} O`
-}
+  return diff >= 0 ? `${timeString} Left` : `${timeString}  Over Due`;
+};
 
 const [hoverExtend, setHoverExtend] = useState(null);
 const handleHoverExtend = (id) => {
@@ -130,13 +130,13 @@ const handleHoverExtend = (id) => {
     <div className={`w-full h-fit flex items-center gap-2  mb-3`}>
       <h1 className=" text-text text-[21px]  font-semibold  flex items-center gap-3 mb-1.5 mt-3 ml-5">
           Over Due
-          <button className=" flex items-center size-5.5  justify-center bg-ui-color text-ui-color-text font-semibold rounded-3xl text-[15px]">
+          <button className=" flex items-center size-5.5  justify-center bg-ui-color text-ui-color-text font-semibold rounded-[25px] text-[15px]">
             {overdue.length}
           </button>
         </h1>
         <button></button>
     </div>
-      <div className="flex-1 flex flex-col items-start h-170 p-5 gap-3 bg-gradient-to-br to-next-prim/10 from-pending/5  rounded-3xl  ">
+      <div className="flex-1 flex flex-col items-start h-170 p-5 gap-3 bg-gradient-to-br to-next-prim/10 from-pending/5  rounded-[25px]  ">
         {/* SEARCH + FILTER */}
         <div className="w-full h-fit mt-0 flex items-center gap-3 mb-4">
           <div className="relative">
@@ -144,7 +144,7 @@ const handleHoverExtend = (id) => {
             <input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="py-2 px-1 bg-secondary rounded-2xl pl-10 pr-10 text-text"
+              className="py-2 px-1 bg-secondary rounded-[21px] pl-10 pr-10 text-text"
               type="text"
               placeholder="Search"
             />
@@ -153,7 +153,7 @@ const handleHoverExtend = (id) => {
 
           <button
             onClick={() => setFilterType("overdue")}
-            className={`py-2 px-3 rounded-3xl text-[14.5px] font-semibold ${
+            className={`py-2 px-3 rounded-[25px] text-[14.5px] font-semibold ${
               filterType === "overdue"
                 ? "bg-invert text-invert-text"
                 : "bg-secondary text-text"
@@ -163,7 +163,7 @@ const handleHoverExtend = (id) => {
           </button>
           <button
             onClick={() => setFilterType("comingsoon")}
-            className={`py-2 px-3 rounded-3xl text-[14.5px] font-semibold ${
+            className={`py-2 px-3 rounded-[25px] text-[14.5px] font-semibold ${
               filterType === "comingsoon"
                 ? "bg-invert text-invert-text"
                 : "bg-secondary text-text"
@@ -259,13 +259,16 @@ const handleHoverExtend = (id) => {
                 <th className=" pb-4 font-semibold ml-0.5   flex items-center">Debtor</th>
                 <th className=" pb-4 font-semibold  text-left ">Amount</th>
                 <th className=" pb-4 font-semibold  text-left">Remaining</th>
-                <th className=" pb-4 font-semibold  text-left ">Date Lent</th>
+                {/* <th className=" pb-4 font-semibold  text-left ">Date Lent</th> */}
                 <th className=" pb-4 font-semibold  text-left ">Deadline</th>
                 {/* <th className=" pb-4 font-semibold  text-left ">Deadline Bar</th> */}
                 <th className=" pb-4 font-semibold  text-left">Status
                     {/* <span onClick={() => setFilterType("all")} className=" text-indigo-400 border-r-2  border-r-third pl-2 pr-2 underline cursor-pointer">{debt.filter((debt) => debt).length}All</span>  */}
                     <span onClick={() => setFilterType("partial")} className=" text-partial border-x-2 border-x-third px-2 underline cursor-pointer text-sm">{debt.filter((debt) => debt.status === "coingsoon").length}cs</span> 
                     <span onClick={() => setFilterType("paid")} className=" text-paid  px-2 underline cursor-pointer text-sm">{debt.filter((debt) => debt.status === "overdue").length}od</span> 
+                </th>
+                <th className=" pb-4 font-semibold  text-left">
+                  Phone
                 </th>
                 <th className=" pb-4 font-semibold  text-left">
                   City
@@ -297,7 +300,7 @@ const handleHoverExtend = (id) => {
 
                         <td className="text-text font-semibold text-[14.7">{debt.amount}$</td>
                         <td className="text-text font-semibold text-[14.7">{debt.remaining}$</td>
-                        <td className="text-text font-semibold text-[14.7">{debt.dateLent}</td>
+                        {/* <td className="text-text font-semibold text-[14.7">{debt.dateLent}</td> */}
                         <td className="text-pending  font-semibold text-[14.7">{timeDiff(debt.dateLent,debt.dueDate)}</td>
 
                         <td>
@@ -430,9 +433,9 @@ const handleHoverExtend = (id) => {
                           )}
                           <button
                             onClick={() => setReminderContainer((prev) => (prev === debt._id ? null : debt._id))}
-                            className=" p-[4.5px] text-sm px-2.5  text-  bg-ui-color text-ui-color-text rounded-3xl  transition-all ease-in-out cursor-pointer hover:scale-102 active:scale-99 flex items-center gap-2 font-semibold  hover:bg-ui-color/50 f text-left">
-                            <MessageCircleQuestionIcon className=" size-4" />
-                            Remind
+                            className=" py-[7px] text-sm px-2  text-  bg-green-200 text-green-900 rounded-3xl  transition-all ease-in-out cursor-pointer hover:scale-102 active:scale-99 flex items-center gap-2 font-semibold  hover:bg-green-300 f text-left">
+                            <ChatBubbleLeftEllipsisIcon className=" size-4" />
+                            
                           </button>
                           {reminderContainer ===  debt._id && (
                             <div className="fixed inset-0 z-50 px-30 flex    items-center justify-center gap-3 bg-primary">
@@ -495,15 +498,15 @@ const handleHoverExtend = (id) => {
                             </div>
                           )}
                           <button
-                            onMouseEnter={() => handleHoverExtend(debt._id)}
-                            onMouseLeave={() => handleHoverExtend(debt._id)}
+                            // onMouseEnter={() => handleHoverExtend(debt._id)}
+                            // onMouseLeave={() => handleHoverExtend(debt._id)}
                             className=" p-[7px] text-sm   text-sky-200  bg-sky-500  rounded-3xl  transition-all ease-in-out cursor-pointer hover:scale-102 active:scale-99 flex items-center gap-2 font-semibold  hover:bg-sky-400 f text-left relative">
                             <MoveUpIcon className=" size-4" />
                             
                           </button>
-                          {hoverExtend === debt._id && (
+                          {/* {hoverExtend === debt._id && (
                             <button className=" flex bg-third transition-all ease-in-out animate-pulse rounded-3xl p-1.5 text-sm px-3 font-semibold text-text absolute top-[-40px] left-46">Extend  Deadline</button>
-                          )}
+                          )} */}
 
 
                           
@@ -519,7 +522,7 @@ const handleHoverExtend = (id) => {
                           <td colSpan="9" className="bg-gradient-to-b from-pending/4 to-primary/  pt-4 rounded-b-3xl p-6">
                             <div className="flex flex-col gap-4">
                               <h3 className="text-text font-semibold mb-2 text-lg flex gap-3 items-center pb-3 w-fit">
-                                Payment History
+                                + Debt History
                                 <button className="flex items-center justify-center px-1.5 rounded-3xl font-semibold bg-invert text-invert-text text-sm">
                                   {debt.payment.length}
                                 </button>
@@ -528,19 +531,27 @@ const handleHoverExtend = (id) => {
                               <table className="w-full table-auto">
                                 <thead className="text-text-third font-bold border-b-2 border-b-pending/15">
                                   <tr>
-                                    <th className="pb-4 text-left">Date Paid</th>
-                                    <th className="pb-4 text-left">Time</th>
-                                    <th className="pb-4 text-left">Amount</th>
-                                    <th className="pb-4 text-left">Method</th>
+                                    <th className=" mb-3 pb-5 text-left">Date Taken</th>
+                                    <th className="pb-5 text-left">Time Taken</th>
+                                    <th className="pb-5 text-left">Amount Taken</th>
+                                    <th className="pb-5 text-left">why Taken</th>
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  {debt.payment.map((payment, index) => (
-                                    <tr key={index} className="text-text border-b-2 border-b-pending/7">
-                                      <td className="font-semibold py-4">{payment.paidedDate}</td>
-                                      <td className="font-semibold py-4">{payment.timePaid}</td>
-                                      <td className="font-semibold py-4">{payment.paidedAmount}$</td>
-                                      <td className="font-semibold py-4">{payment.cashMethod}</td>
+                                  {debt.debtsHistory.map((pDebts, index) => (
+                                    <tr key={index} className="text-text ">
+                                      <td className="font-semibold py-1.5">
+                                        <div className="p-2 rounded-l-lg bg-pending/7">{pDebts.dateTake}</div>
+                                      </td>
+                                      <td className="font-semibold py-1.5">
+                                        <div className="p-2  bg-pending/7">{pDebts.timeTaken}</div>
+                                      </td>
+                                      <td className="font-semibold py-1.5">
+                                        <div className="p-2  bg-pending/7">{pDebts.amountTaken}$</div>
+                                      </td>
+                                      <td className="font-semibold py-1.5">
+                                        <div className="p-2 rounded-r-lg bg-pending/7">{pDebts.whyTaken}</div>
+                                      </td>
                                     </tr>
                                   ))}
                                 </tbody>

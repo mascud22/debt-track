@@ -54,7 +54,7 @@ useEffect(() => {
   const activeClass =
     `flex items-center justify-start  relative  font-semibold text-[13px]  gap-2  ml-0.5     transition-all ease-in-out scale-103 ${isShow ? "p-2 w-fit rounded-[19px] bg-invert text-invert-text  " : "p-2.5 rounded-[22px] bg-invert text-invert-text  "}`;
   const inactiveClass =
-    `flex items-center  font-semibold relative text-[13px] text-text  gap-2 py-2 px-1.5 ml-0.5  rounded-3xl hover:scale-103 transition-all ease-in-out ${isShow ? "px-2" : "" }`;
+    `flex items-center  font-semibold relative text-[13px] text-text  gap-2 py-2 px-1.5 ml-0.5  rounded-[25px] hover:scale-103 transition-all ease-in-out ${isShow ? "px-2" : "" }`;
 
 
      const [darkMode, setDarkMode] = useState(() => {
@@ -78,7 +78,7 @@ useEffect(() => {
   return (
     <div className={` h-184 p-1  flex flex-col   ${isShow ? "items-center" : " items-start"} gap-2    border-r-secondary/   ${isShow ? "w-fit" : "w-39.5 "}`}>
       {/* Logo & Header */}
-      <div className={`flex items-center gap-2  justify-center   relative     border-2 border-secondary ${isShow ? "p-2 px-2 rounded-3xl" : "p-1 px-3 pl-2 rounded-[19px]"}`}>
+      <div className={`flex items-center gap-2  justify-center   relative     border-2 border-secondary ${isShow ? "p-2 px-2 rounded-[25px]" : "p-1 px-3 pl-2 rounded-[19px]"}`}>
         <div className=" p-1"> <CodeSandboxLogoIcon className={`  text-text   font-black ${isShow ? "size-6" : " size-6 mt-0.5"}`}/></div>
         {!isShow && (
           <div className=" flex flex-col ">
@@ -93,7 +93,7 @@ useEffect(() => {
       </div>
 
       {/* Sidebar Navigation */}
-      <div className="flex flex-col items-stretch mt-2 gap-2 w-full p-2  border-t-2 border-t-secondary/0  bg-gradient-to-b from-next-prim/ to-indigo-400/ rounded-3xl ">
+      <div className="flex flex-col items-stretch mt-2 gap-2 w-full p-2  border-t-2 border-t-secondary/0  bg-gradient-to-b from-next-prim/ to-indigo-400/ rounded-[25px] ">
         {isShow ? <Dot className=" text-text ml-[5px]"/> : <label className=" font-semibold text-[15px] text-text-third/40 ml-1" htmlFor="">Navigations</label>}
         <NavLink
           to="/dashboard"
@@ -134,7 +134,7 @@ useEffect(() => {
           {!isShow && (
             <span> Due Dates</span>
           )}
-          <button className=" absolute scale-90 top-[-7px] right-[-3px] text-invert-text bg-invert shadow-md size-4.5 flex items-center justify-center rounded-3xl tex"> 5 </button>
+          <button className=" absolute scale-90 top-[-7px] right-[-3px] text-invert-text bg-invert shadow-md size-4.5 flex items-center justify-center rounded-[25px] tex"> 5 </button>
         </NavLink>
         {/* <NavLink
           to="/lent-records"
@@ -175,17 +175,17 @@ useEffect(() => {
         </div>
         
       </div>
-      <div className="h-full w-full bg-secondary/ rounded-3xl"></div>
+      <div className="h-full w-full bg-secondary/ rounded-[25px]"></div>
       <div className=" flex items-center gap-3">
-        <button onClick={() => setDarkMode(!darkMode)} className={`  w-fit p-2.5 cursor-pointer rounded-3xl transition-all ease-in-out hover:scale-103 active:scale-98 ${darkMode ? "bg-invert text-invert-text" : "bg-invert text-invert-text"} flex-0`}>
+        <button onClick={() => setDarkMode(!darkMode)} className={`  w-fit p-2.5 cursor-pointer rounded-[25px] transition-all ease-in-out hover:scale-103 active:scale-98 ${darkMode ? "bg-invert text-invert-text" : "bg-invert text-invert-text"} flex-0`}>
           {darkMode ? <Moon className="size-5"/> : <SunDim className=" size-5"/>}
         </button>
-         <div className=" bg-secondary flex-1 rounded-3xl "></div>
+         <div className=" bg-secondary flex-1 rounded-[25px] "></div>
       </div>
 
       {/* User Profile */}
       <div className="flex items-center gap-2 border-t-2 border-t-secondary mr-3.5 pt-4 justify-center">
-        <div className="p-2 bg-third rounded-3xl flex items-center justify-center">
+        <div className="p-2 bg-third rounded-[25px] flex items-center justify-center">
           <User2 className="text-text-third" />
         </div>
         {!isShow && (

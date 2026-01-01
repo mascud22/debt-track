@@ -1,6 +1,7 @@
 import { CheckBadgeIcon, EyeSlashIcon, IdentificationIcon, MagnifyingGlassMinusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/16/solid";
 import { MagnifyingGlassIcon, PlusIcon, StitchesLogoIcon } from "@radix-ui/react-icons";
 import { AlertTriangle, AlertTriangleIcon, BellIcon, Check, ChevronDown, DnaIcon, EyeIcon, FileQuestionMark, HandCoins, 
+         LogOut, 
          LucideScanFace, 
          LucideTrash2, Plus, Search, User2, UserCheck2Icon, UserCircle2, UserRoundPenIcon,
        } from "lucide-react";  
@@ -360,7 +361,7 @@ const clearFields = () => {
     <div className={`w-full h-fit flex items-center gap-2  mb-3`}>
       <h1 className=" text-text text-[21px]  font-semibold  flex items-center  gap-3 mb-1.5 mt-3 ml-5">
           Debtors
-          <button className=" flex items-center size-5.5  justify-center bg-ui-color text-ui-color-text font-semibold rounded-3xl text-[15px]">
+          <button className=" flex items-center size-5.5  justify-center bg-ui-color text-ui-color-text font-semibold rounded-[25px] text-[15px]">
             {debt.length}
           </button>
         </h1>
@@ -372,10 +373,10 @@ const clearFields = () => {
         <div className="flex-1"></div>
         <div className=" flex items-center gap-2">
           {!sessionStorage.getItem("token") &&(
-            <button onClick={() => setSignUpContainer(true)} className="py-1.5  px-2.5 rounded-3xl hover:scale-102 active:scale-98 cursor-pointer transition-all ease-in-out bg-invert text-invert-text font-semibold text-sm mt-1.5">Sign Up</button>
+            <button onClick={() => setSignUpContainer(true)} className="py-1.5  px-2.5 rounded-[25px] hover:scale-102 active:scale-98 cursor-pointer transition-all ease-in-out bg-invert text-invert-text font-semibold text-sm mt-1.5">Sign Up</button>
           )}
           {sessionStorage.getItem("token") &&(
-            <button onClick={logout} className="py-1.5  px-2.5 rounded-3xl hover:scale-102 active:scale-98 cursor-pointer transition-all ease-in-out bg-invert text-invert-text font-semibold text-sm mt-1.5">Log Out</button>
+            <button onClick={logout} className="py-1.5  px-2.5 rounded-[25px] hover:scale-102 active:scale-98 cursor-pointer transition-all ease-in-out bg-invert text-invert-text font-semibold text-sm mt-1.5 flex items-center gap-2">Log Out <LogOut className="size-4"/> </button>
           )}
           {signUpContainer && (
             <div className="w-full z-60  h-full bg-primary    drop-shadow-xl drop-shadow-primary absolute inset-0 m-auto rounded-4xl  px-30">
@@ -863,18 +864,20 @@ const clearFields = () => {
                       )} */}
                       <td className=" text-text py-3   flex items-center gap-2 relative">
                        
-                         <div className={`size-10  rounded-3xl flex items-center text-text justify-center  ${debts.amount < 0 ? " " : ""} ${new Date(debts.dueDate) < new Date() ? "bg-pending" : "bg-secondary/70"}`}>
+                         <div className={`size-10  rounded-3xl flex items-center text-text justify-center  ${debts.amount < 0 ? " " : ""} ${new Date(debts.dueDate) < new Date() ? "bg-pending" : "bg-secondary/70"} animate-pulse`}>
                           {/* <div className="size-4 bg-text rounded-full"></div> */}
                           <LucideScanFace className=" size-5"/>
                         </div>
-                        <span className={`  font-semibold text-[15px] relative ${debts.amount < 0 ? " " : ""} ${new Date(debts.dueDate) < new Date() ? "bg-pending/8 text-pending/50 p-1.5 rounded-lg px-2" : "text-text"}`}> {debts.name} </span>
+                        <span className={`  font-semibold text-[15px] relative ${debts.amount < 0 ? " " : ""} ${new Date(debts.dueDate) < new Date() ? "border-pending/7 border-2 text-red-300 animate-pulse p-1.5 rounded-lg px-2" : "text-text"}`}> {debts.name} </span>
                         {debts.debtsHistory.length > 0 && (
                           <button className={`  ${debts.debtsHistory.length === 1 ? "px-2" : "px-1.5"  } bg-pending-text font-semibold opacity-80 text-pending rounded-3xl absolute text-sm top-0 left-7`}>{debts.debtsHistory.length }</button>
                         )}
                       </td>
                       <td className="text-text py-3">
                         <div className="flex items-center gap-2">
-                          <span className={`text-text font-semibold text-[15px] `}>{debts.amount.toFixed(2)}$</span>
+                          <span className={`font-semibold text-[15px] relative ${debts.amount < 0 ? " " : ""} ${new Date(debts.dueDate) < new Date() ? "border-pending/7 border-2 text-red-300 animate-pulse p-1.5 rounded-lg px-2" : "text-text"}`}>{
+                            debts.amount.toLocaleString("en-US",{minimumFractionDigits:1})
+                          }$</span>
                           {/* <div className={`size-2.5  rounded-3xl flex items-center text-text justify-center ${debts.amount > 100 ? "bg-red-400/60" : "bg-green-400/60"}`}>
                             {debts.amount < 200 ? <ArrowDown className="size-4 text-green-500/40" /> : <ArrowUp className="size-4 text-red-400/40" />}
                           </div> */}
@@ -882,9 +885,24 @@ const clearFields = () => {
                       </td>
 
                       
-                      <td className=" text-text py-3  font-semibold text-[15px]"> {debts.remaining.toFixed(2)}$ </td>
-                      <td className=" text-text py-3  font-semibold  text-[15px]"> {debts.dateLent} </td>
-                      <td className=" text-text py-3  font-semibold  text-[15px]"> {timeDiff(debts.dateLent,debts.dueDate)} </td>
+                      <td className=" text-text py-3  font-semibold text-[15px]">
+                        <div>
+                          <span className={`font-semibold text-[15px] relative ${debts.amount < 0 ? "" : ""} ${new Date(debts.dueDate) < new Date() ? "border-pending/7 border-2 text-red-300 animate-pulse p-1.5 rounded-lg px-2" : "text-text"}`}>
+                            {debts.remaining.toLocaleString("en-US",{minimumFractionDigits:1  })}
+                            $
+                          </span>
+                        </div>
+                      </td>
+                      <td className=" text-text py-3  font-semibold  text-[15px]">
+                        <div>
+                          <span className={` font-semibold text-[15px] relative ${debts.amount < 0 ? " " : ""} ${new Date(debts.dueDate) < new Date() ? "border-pending/7 border-2 text-red-300 animate-pulse p-1.5 rounded-lg px-2" : "text-text"}`}>{debts.dateLent}</span>
+                        </div>
+                      </td>
+                      <td className=" text-text py-3  font-semibold  text-[15px] "> 
+                        <div>
+                          <span className={`  font-semibold text-[15px] relative ${debts.amount < 0 ? " " : ""} ${new Date(debts.dueDate) < new Date() ? "border-pending/7 border-2 text-red-300 animate-pulse p-1.5 rounded-lg px-2" : "text-text"}`} >{timeDiff(debts.dateLent,debts.dueDate)}</span>
+                        </div>     
+                      </td>
                       {/* <td>
                          <div className="mt-1 w-28 h-2.5 bg-secondary rounded-full">
                           <div
@@ -904,7 +922,7 @@ const clearFields = () => {
                            : debts.status === "Over Paid"
                            ? "bg-blue-200 text-blue-800"
                            : ""}
-                          `}>
+                          ${debts.amount < 0 ? " " : ""} ${new Date(debts.dueDate) < new Date() ? "border-2 bg-yellow-200/9 border-pending/7" : ""}`}>
 
                          
                           {debts.status} 
@@ -1178,57 +1196,64 @@ const clearFields = () => {
                           <tr className="">
                             <td
                               colSpan="9"
-                              className="bg-gradient-to-b from-indigo-400/10 to-primary/  pt-4 rounded-b-3xl p-6"
+                              className={`  pt-4 pb-5 rounded-b-3xl p-2  ${debts.debtsHistory.length === 0 ? "bg-transparent" : "" }`}
                             >
-                              <div className="flex flex-col gap-2">
-                                <h3 className="text-text font-semibold mb-2 text-lg flex gap-3 items-center  pb- w-fit">
-                                  Debts History <button className=" flex items-center justify-center size-6.5 text-sm  bg-invert text-invert-text rounded-3xl font-semibold"> {debts.debtsHistory.length} </button>
+                              {debts.debtsHistory.length > 0 ? (
+                                <div className="flex flex-col gap-2">
+                                <h3 className="text-text font-semibold mb-2 ml-1.5 text-[17px] flex gap-3 items-center  pb- w-fit">
+                                  Debts History <button className=" flex items-center justify-center size-5 text-sm  bg-invert text-invert-text rounded-3xl font-semibold"> {debts.debtsHistory.length} </button>
                                 </h3>
   
                                 {/* Mini table */}
                                 <table className="w-full  table-auto  ">
-                                  <thead className=" w-full text-text-third bg-secondary/ font-bold    ">
-                                    <th className=" py-2   text-left ">Date Taken</th>
-                                    <th className=" py-2   text-left ">Time Taken</th>
-                                    <th className=" py-2   text-left">Amount Taken</th>
-                                    <th className=" py-2   text-left ">Why</th>
-                                    <th className=" py-2   text-left ">DeadLine</th>
+                                  <thead className=" w-full text-text-third bg-secondary/ font-light    ">
+                                    <th className=" py-2 px-2.5   text-left ">Date Taken</th>
+                                    <th className=" py-2 px-2.5   text-left ">Time Taken</th>
+                                    <th className=" py-2 px-2.5   text-left">Amount Taken</th>
+                                    <th className=" py-2 px-2.5   text-left ">Why</th>
+                                    <th className=" py-2 px-2.5   text-left ">DeadLine</th>
                                   </thead>
   
                                   <tbody>
                                     {(debts.debtsHistory || []).map((history, i) => (
                                       <>
-                                      <tr
-                                        key={i}
-                                        className=" text-text border-b-2 border-b-secondary "
-                                      >
-                                        <td className="font-semibold py-2 text-text text-[15px]">
-                                          {history.dateTake}
-                                        </td>
-                                        <td className="font-semibold text-[15px] py-4 text-text">
-                                          {history.timeTaken}
-                                        </td>
-                                        <td className="font-semibold py-4 text-text text-[15px]">
-                                          {history.amountTaken}$
-                                        </td>
-                                        <td className="font-semibold py-4 text-text text-[15px]">
-                                          {history.whyTaken}
-                                        </td>
-                                        <td className="font-semibold py-4 text-text text-[15px]">
-                                          {timeDiff(debts.dateLent,history.newDeadline)}
-                                        </td>
-                                      </tr>
+                                      <tr key={i} className="text-text ">
+                                      <td className="font-semibold py-1.5">
+                                        <div className="p-3 rounded-l-2xl bg-indigo-400/4">{history.dateTake}</div>
+                                      </td>
+                                      <td className="font-semibold py-1.5">
+                                        <div className="p-3  bg-indigo-400/4">{history.timeTaken}</div>
+                                      </td>
+                                      <td className="font-semibold py-1.5">
+                                        <div className="p-3  bg-indigo-400/4">{history.amountTaken}$</div>
+                                      </td>
+                                      <td className="font-semibold py-1.5">
+                                        <div className="p-3  bg-indigo-400/4">{history.whyTaken}</div>
+                                      </td>
+                                      <td className="font-semibold py-1.5">
+                                        <div className="p-3 rounded-r-2xl bg-indigo-400/4">{history.newDeadline}</div>
+                                      </td>
+                                    </tr>
                                       
                                       </>
                                     ))}
                                   </tbody>
                                 </table>
                                 <tr>
-                                  <td className=" text-text flex gap-3  pb-4">
+                                  <td className=" text-text flex gap-3  pb-4 pl-3">
                                     <span className=" font-bold text-text">Total:</span> <button className=" flex items-center justify-center wp-1 px-1.5 rounded-3xl font-semibold bg-invert text-invert-text text-sm">{(debts.debtsHistory || []).reduce((acc,curr) => acc + Number(curr.amountTaken),0)}$</button>
                                   </td>
                                 </tr>
                               </div>
+                              ) : (
+                                <div className="flex flex-col gap-2">
+                                  <div className="flex items-center gap-2">
+                                    <AlertTriangle className=" size-5 text-indigo-200"/>
+                                    <h1 className=" font-semibold text-text/90 text-[17px]">Ther's no history !</h1>
+                                  </div>
+                                  <p className="text-text-third text-sm w-80  text-[14.8px]">Sir the's no additional debts so the debtor have no additional debts</p>
+                                </div>
+                              )}
                             </td>
                             
                           </tr>
