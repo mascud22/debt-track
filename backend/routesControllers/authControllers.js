@@ -2,7 +2,7 @@ import User from "../model/user.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
-// here we making ser registration oky
+// here we making user registration oky
 export const registerUser = async (req, res) => {
   const { fullName, email, password } = req.body;
 
