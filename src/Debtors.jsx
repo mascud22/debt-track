@@ -384,7 +384,7 @@ const clearFields = () => {
                 <div className="  flex items-start justify-center gap-2 flex-col w-110 ">
                   <h1 className=" font-semibold text-text text-2xl">Create Acount</h1>
                   <p className=" font-normal text-text-third  text-md w-90">Join us today! It only takes a minute so you tons of data we have and fun</p>
-                  <h3 className=" font-semibold text-text  border-b-2 border-b-secondary pb-1">Personal Information</h3>
+                  {/* <h3 className=" font-semibold text-text  border-b-2 border-b-secondary pb-1">Personal Information</h3> */}
                   <div className=" flex gap-2 flex-col my-1 mt-2 w-full">
                     <label className="  font-semibold text-text ml-1" htmlFor="">Full Name:</label>
                     <input value={fullName} onChange={(e) => setFullName(e.target.value)} className="py-3 px-3 bg-secondary/50 rounded-[21px] text-text-secondary" type="text" placeholder="Your full name"/>
@@ -434,7 +434,7 @@ const clearFields = () => {
                 <div className="  flex items-start justify-center gap-2 flex-col w-110 ">
                   <h1 className=" font-semibold text-text text-2xl"> {(!sessionStorage.getItem("token") ? `Welcome   let's dive again ` : ` User Signing-out ....` )}</h1>
                   <p className=" font-normal text-text-third  text-md w-90">{(!sessionStorage.getItem("token") ? "welcome and please fill this fields to login we proud to welcome you" : `User is Signing-out and please to use again log-in or register` )}</p>
-                  <h3 className=" font-semibold text-text  border-b-2 border-b-secondary pb-1">Fill This Fields</h3>
+                  {/* <h3 className=" font-semibold text-text  border-b-2 border-b-secondary pb-1">Fill This Fields</h3> */}
                   <div className=" flex gap-2 flex-col my-1 w-full">
                     <label className="  font-semibold text-text ml-1" htmlFor="">Email:</label>
                     <input value={loEmail} onChange={(e) => setLoEmail(e.target.value)} className="py-3 px-3 bg-secondary/50 rounded-[21px] text-text-secondary" type="email" placeholder="Enter Your Email"/>

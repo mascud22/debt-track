@@ -115,7 +115,7 @@ const Due_Dates = () => {
   else if (minutes > 0) timeString = `${minutes} min${minutes > 1 ? "s" : ""}`;
   else timeString = `${seconds} sec${seconds > 1 ? "s" : ""}`;
 
-  return diff >= 0 ? `${timeString} Left` : `${timeString}  Over Due`;
+  return diff >= 0 ? `${timeString} Left` : `${timeString}  Over..`;
 };
 
 const [hoverExtend, setHoverExtend] = useState(null);

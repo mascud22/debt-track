@@ -10,6 +10,7 @@ import Debtors from "./Debtors.jsx";
 import Lent_records from "./Lent_records.jsx";
 import Payments from "./Payments.jsx";
 import Due_Dates from "./Due_Dates.jsx";
+import './index.css';
 
 
 
